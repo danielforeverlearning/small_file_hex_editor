@@ -59,7 +59,14 @@ public class small_file_hex_editor extends JFrame implements ActionListener {
 			mybuttons[buttonindex].setBounds(xx, yy, 60, 60);
 			mybuttons[buttonindex].addActionListener(this);
 			String hexstr = String.format("x%02x", mybytes.get(buttonindex));
-			mybuttons[buttonindex].setText("<html>" + hexstr + "<br>" + String.valueOf(mybytes.get(buttonindex)) + "</html>");
+			if (mybytes.get(buttonindex) >= 32 && mybytes.get(buttonindex) <= 126)
+			{
+				int myint = mybytes.get(buttonindex);
+				char mychar = (char) myint;
+				mybuttons[buttonindex].setText("<html>" + hexstr + "<br>" + String.valueOf(mybytes.get(buttonindex)) + "<br>" + mychar + "</html>");
+			}
+			else
+				mybuttons[buttonindex].setText("<html>" + hexstr + "<br>" + String.valueOf(mybytes.get(buttonindex)) + "</html>");
 			add(mybuttons[buttonindex]);
 			buttonindex++;
 			col++;
